@@ -1,0 +1,221 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    padding: 40px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #38bdf8;
+}
+
+section {
+    background: #020617;
+    padding: 20px;
+    margin-bottom: 40px;
+    border-radius: 12px;
+}
+
+code {
+    background: #020617;
+    color: #facc15;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 6px 0;
+}
+
+pre {
+    background: #020617;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.container {
+    perspective: 800px;
+    margin-top: 20px;
+}
+
+.box {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    margin: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    transition: transform 1s;
+    font-weight: bold;
+}
+
+.boxRotateZ {
+  transition: transform 0.6s ease;
+}
+
+.boxRotateZ:hover {
+  transform: rotateZ(45deg);
+}
+
+
+.rotate:hover {
+    transform: rotateY(45deg);
+}
+
+.translate:hover {
+    transform: translateZ(60px);
+}
+
+.scale:hover {
+    transform: scale3d(1.2, 1.2, 1.5);
+}
+
+.origin {
+    transform-origin: left center;
+}
+
+.origin:hover {
+    transform: rotateY(45deg);
+}
+
+/* Flip Card */
+.card {
+    width: 140px;
+    height: 180px;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    position: relative;
+}
+
+.card:hover {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.front {
+    background: #22c55e;
+}
+
+.back {
+    background: #ef4444;
+    transform: rotateY(180deg);
+}
+
+.scene {
+  perspective: 800px;
+  display: flex;
+  gap: 60px;
+  margin-top: 20px;
+}
+
+.cube {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  transition: transform 1s;
+}
+
+.cube:hover {
+  transform: rotateY(180deg);
+}
+
+/* ❌ Sem preserve-3d */
+.sem-3d {
+  transform-style: flat;
+}
+
+/* ✅ Com preserve-3d */
+.com-3d {
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  backface-visibility: hidden;
+  border-radius: 12px;
+}
+
+.front {
+  background: #22c55e;
+}
+
+.back {
+  background: #ef4444;
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.sceneMatrix {
+  perspective: 800px;
+  display: flex;
+  gap: 60px;
+  margin-top: 30px;
+}
+
+.boxMatrix {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: transform 1s;
+}
+
+/* Forma normal (legível) */
+.normal:hover {
+  transform: rotateY(45deg) translateZ(60px);
+}
+
+/* Forma matemática (matrix3d) */
+.matrix:hover {
+  transform: matrix3d(
+    0.707, 0, -0.707, 0,
+    0,     1,  0,     0,
+    0.707, 0,  0.707, 0,
+    0,     0,  60,    1
+  );
+}
+
+.btn-quiz {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-quiz a {
+  background: #38bdf8;
+  color: #020617;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+  display: inline-block;
+}
+
+.btn-quiz a:hover {
+  background: #0ea5e9;
+  transform: scale(1.05);
+}

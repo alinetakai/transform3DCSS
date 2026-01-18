@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Transformações 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>🎮 CSS — Transformações 3D</h1>
+
+  <!-- PERSPECTIVE -->
+  <section>
+    <h2>🔍 Perspective</h2>
+    <p>Define a profundidade e o ponto de visão do usuário.</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+.container {
+  perspective: 800px;
+}
+    </code></pre>
+
+    <div class="container">
+      <div class="box rotate">Girar</div>
+    </div>
+  </section>
+
+  <!-- ROTATE Z -->
+  <section>
+    <h2>🔄 rotateZ()</h2>
+    <p>Gira o elemento no eixo Z (como um botão).</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+.elemento {
+  transform: rotateZ(45deg);
+}
+    </code></pre>
+
+    <div class="box boxRotateZ">rotateZ</div>
+  </section>
+
+  <!-- TRANSLATE Z -->
+  <section>
+    <h2>📦 translateZ()</h2>
+    <p>Move o elemento para frente ou para trás no eixo Z.</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+.elemento {
+  transform: translateZ(60px);
+}
+    </code></pre>
+
+    <div class="container">
+      <div class="box translate">Hover</div>
+    </div>
+  </section>
+
+  <!-- SCALE 3D -->
+  <section>
+    <h2>📏 scale3d()</h2>
+    <p>Escala o elemento em largura (X), altura (Y) e profundidade (Z).</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+.elemento {
+  transform: scale3d(1.2, 1.2, 1.5);
+}
+    </code></pre>
+
+    <div class="container">
+      <div class="box scale">Hover</div>
+    </div>
+  </section>
+
+  <!-- TRANSFORM ORIGIN -->
+  <section>
+    <h2>🎯 transform-origin</h2>
+    <p>Define o ponto de origem da transformação.</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+.elemento {
+  transform-origin: left center;
+}
+    </code></pre>
+
+    <div class="container">
+      <div class="box origin">Origem</div>
+    </div>
+  </section>
+
+  <!-- TRANSFORM STYLE -->
+  <section>
+    <h2>🧩 transform-style</h2>
+    <p>Permite que os elementos filhos mantenham o efeito 3D.</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+.card {
+  transform-style: preserve-3d;
+}
+    </code></pre>
+
+    <div class="scene">
+        <h3>❌ Cubo sem preserve-3d</h3>
+        <div class="cube sem-3d">
+            <div class="face front">Frente</div>
+            <div class="face back">Verso</div>
+        </div>
+        <h3>✅ Cubo com preserve-3d</h3>
+        <div class="cube com-3d">
+            <div class="face front">Frente</div>
+            <div class="face back">Verso</div>
+        </div>
+    </div>
+
+  </section>
+
+  <!-- BACKFACE -->
+  <section>
+    <h2>👻 backface-visibility</h2>
+    <p>Controla se o verso do elemento aparece quando ele gira.</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+.face {
+  backface-visibility: hidden;
+}
+    </code></pre>
+
+    <div class="container">
+      <div class="card">
+        <div class="face front">Frente</div>
+        <div class="face back">Verso</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATRIX -->
+  <section>
+    <h2>🧮 matrix3d()</h2>
+    <p>Forma avançada de aplicar transformações 3D usando matrizes.</p>
+
+    <h3>Sintaxe</h3>
+    <pre><code>
+transform: matrix3d(
+  1, 0, 0, 0,
+  0, 1, 0, 0,
+  0, 0, 1, 0,
+  0, 0, 0, 1
+);
+    </code></pre>
+
+    <div class="sceneMatrix">
+        <div class="boxMatrix normal">Normal</div>
+        <br>
+        <div class="boxMatrix matrix">Matrix3D</div>
+    </div>
+
+    <p>👉 Não dá pra saber visualmente o que muda. matrix3d() não cria novos efeitos, só representa os mesmos.</p>
+    <p>📌 Normalmente usada por bibliotecas e ferramentas automáticas.</p>
+  </section>
+
+  <div class="btn-quiz">
+    <a href="quiz.html">🎮 Ir para o Quiz</a>
+  </div>
+
+
+</body>
+</html>
